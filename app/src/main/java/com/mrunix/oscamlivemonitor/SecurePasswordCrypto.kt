@@ -3,6 +3,7 @@ package com.mrunix.oscamlivemonitor
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
+import android.util.Log
 import java.security.KeyStore
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
@@ -10,6 +11,8 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 object SecurePasswordCrypto {
+
+    private const val TAG = "SecurePasswordCrypto"
 
     private const val KEYSTORE = "AndroidKeyStore"
     private const val KEY_ALIAS =
@@ -111,7 +114,13 @@ object SecurePasswordCrypto {
                 cipher.doFinal(encrypted),
                 Charsets.UTF_8
             )
-        }.getOrElse {
+        }.getOrElse { errore ->
+            // Solo il tipo di errore: mai password o testo cifrato nel log.
+            Log.w(
+                TAG,
+                "Password decryption failed: " +
+                    errore.javaClass.simpleName
+            )
             ""
         }
     }

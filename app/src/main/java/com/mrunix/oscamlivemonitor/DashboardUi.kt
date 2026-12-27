@@ -527,8 +527,7 @@ fun VoceStatoCard(
     dettagli: List<Pair<String, String>> = emptyList(),
     espanso: Boolean = false,
     onToggleEspanso: (() -> Unit)? = null,
-    canaleLarghezzaIntera: Boolean = false,
-    dettagliExtraSp: Int = 0
+    canaleLarghezzaIntera: Boolean = false
 ) {
     val temaScuroVoce =
         com.mrunix.oscamlivemonitor.ui.theme.LocalAppDarkTheme.current
@@ -735,8 +734,7 @@ fun VoceStatoCard(
                                     etichetta
                                 },
                                 valore = valore,
-                                compatto = compatto,
-                                extraSp = dettagliExtraSp
+                                compatto = compatto
                             )
                         }
                     }
@@ -829,8 +827,7 @@ fun MiniDatoClient(
     etichetta: String,
     valore: String,
     compatto: Boolean,
-    modifier: Modifier = Modifier,
-    extraSp: Int = 0
+    modifier: Modifier = Modifier
 ) {
     val temaScuroChip =
         com.mrunix.oscamlivemonitor.ui.theme.LocalAppDarkTheme.current
@@ -866,7 +863,7 @@ fun MiniDatoClient(
                 } else {
                     Color(0xFF2B394B)
                 },
-                fontSize = (if (compatto) 12 + extraSp else 13 + extraSp).sp,
+                fontSize = (if (compatto) 12 else 13).sp,
                 fontWeight = if (temaScuroChip) FontWeight.Normal else FontWeight.Medium,
                 softWrap = !compatto
             )
@@ -881,7 +878,7 @@ fun MiniDatoClient(
                     Color(0xFF0F1B2D)
                 },
                 fontWeight = FontWeight.Bold,
-                fontSize = (if (compatto) 14 + extraSp else 15 + extraSp).sp,
+                fontSize = (if (compatto) 14 else 15).sp,
                 softWrap = !compatto
             )
         }

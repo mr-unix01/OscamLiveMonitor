@@ -1239,6 +1239,24 @@ fun Greeting(
                             server = serverSalvati
                         )
 
+                        if (serverOriginale.host != serverAggiornato.host) {
+                            val terminalPrefs = context.getSharedPreferences(
+                                "oscam_terminal",
+                                android.content.Context.MODE_PRIVATE
+                            )
+                            val safeKey = serverOriginale.id.replace(
+                                Regex("[^A-Za-z0-9_]"), "_"
+                            )
+                            val hostKey = "${safeKey}_host"
+                            val hostSalvato = terminalPrefs.getString(hostKey, null)
+
+                            if (hostSalvato?.trim() == serverOriginale.host.trim()) {
+                                terminalPrefs.edit()
+                                    .putString(hostKey, serverAggiornato.host)
+                                    .apply()
+                            }
+                        }
+
                         val eraSelezionato =
                             serverIdAttivo == serverOriginale.id
 
